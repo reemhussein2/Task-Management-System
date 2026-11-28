@@ -2,22 +2,71 @@
 
 namespace Database\Seeders;
 
+use App\Models\Company;
+use App\Models\Department;
+use App\Models\Task;
+use App\Models\TaskComment;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $companies = Company::factory(2)->create();
+
+        $departments = collect();
+
+        for ($i = 0; $i < 4; $i++) {
+            $departments->push(
+                Department::factory()->create([
+                    'company_id' => $companies->random()->id,
+                ])
+            );
+        }
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'System Admin',
+            'email' => 'admin@example.com',
+            'role' => 'admin',
+            'department_id' => null,
         ]);
+
+        $managers = collect();
+
+        for ($i = 0; $i < 2; $i++) {
+            $managers->push(
+                User::factory()->create([
+                    'role' => 'manager',
+                    'department_id' => $departments->random()->id,
+                ])
+            );
+        }
+
+        $employees = collect();
+
+        for ($i = 0; $i < 10; $i++) {
+            $employees->push(
+                User::factory()->create([
+                    'role' => 'employee',
+                    'department_id' => $departments->random()->id,
+                ])
+            );
+        }
+
+        for ($i = 0; $i < 30; $i++) {
+            $task = Task::factory()->create([
+                'department_id' => $departments->random()->id,
+                'created_by' => $managers->random()->id,
+                'assigned_to' => $employees->random()->id,
+            ]);
+
+            TaskComment::factory()
+                ->count(rand(1, 3))
+                ->create([
+                    'task_id' => $task->id,
+                    'user_id' => $employees->random()->id,
+                ]);
+        }
     }
 }
