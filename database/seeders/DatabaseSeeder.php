@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'System Admin',
-            'email' => 'admin@example.com',
+            'email' => 'admin@ionbit.test',
             'role' => 'admin',
             'department_id' => null,
         ]);
@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 2; $i++) {
             $managers->push(
                 User::factory()->create([
+                    'email' => 'manager' . ($i + 1) . '@ionbit.test',
                     'role' => 'manager',
                     'department_id' => $departments->random()->id,
                 ])
@@ -48,11 +49,19 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 10; $i++) {
             $employees->push(
                 User::factory()->create([
+                    'email' => 'employee' . ($i + 1) . '@ionbit.test',
                     'role' => 'employee',
                     'department_id' => $departments->random()->id,
                 ])
             );
         }
+
+        User::factory()->create([
+            'email' => 'inactive@ionbit.test',
+            'role' => 'employee',
+            'department_id' => $departments->random()->id,
+            'is_active' => false,
+        ]);
 
         for ($i = 0; $i < 30; $i++) {
             $task = Task::factory()->create([
