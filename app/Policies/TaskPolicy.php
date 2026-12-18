@@ -77,7 +77,7 @@ class TaskPolicy
 
         return $user->isManager()
             && $task->department_id === $user->department_id
-            && $assignee->role === 'employee'
+            && $assignee->role === \App\Enums\UserRole::EMPLOYEE
             && $assignee->department_id === $user->department_id;
     }
 

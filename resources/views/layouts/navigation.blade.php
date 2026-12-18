@@ -60,8 +60,7 @@
                             </p>
 
                             <p class="text-sm text-gray-600">
-                                Role: {{ ucfirst(Auth::user()->role) }}
-                            </p>
+                                Role: {{ ucfirst(Auth::user()->role->value) }}                            </p>
 
                             <p class="text-sm text-gray-600">
                                 Department: {{ Auth::user()->department->name ?? 'Not assigned' }}
@@ -134,7 +133,7 @@
                 </div>
 
                 <div class="font-medium text-sm text-gray-500">
-                    Role: {{ ucfirst(Auth::user()->role) }}
+                    Role: {{ ucfirst(Auth::user()->role->value) }}
                 </div>
 
                 <div class="font-medium text-sm text-gray-500">
