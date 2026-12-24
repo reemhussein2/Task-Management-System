@@ -163,12 +163,26 @@ php artisan test
 
 The project includes automated tests for authentication, inactive accounts, profile management, and task authorization.
 
-Screenshots
+## Screenshots
 
-Project screenshots are available in:
+### Login Page
+![Login Page](docs/screenshots/login-page.png)
 
-"docs/screenshots/"
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
-Repository
+### Manager Dashboard
+![Manager Dashboard](docs/screenshots/manager-dashboard.png)
 
-"Task Management System - GitHub" (https://github.com/reemhussein2/Task-Management-System)
+### Employee Dashboard
+![Employee Dashboard](docs/screenshots/employee-dashboard.png)
+
+### Access Denied Page
+![403 Page](docs/screenshots/403-page.png)
+
+### Database ERD
+![Database ERD](docs/erd.png)
+
+## Repository
+
+[Task Management System - GitHub](https://github.com/reemhussein2/Task-Management-System)
