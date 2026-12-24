@@ -49,6 +49,25 @@ class TaskPolicy
                 && $task->department_id === $user->department_id);
     }
 
+    public function viewTrash(User $user): bool
+    {
+        return $user->isAdmin() || $user->isManager();
+    }
+
+    public function restore(User $user, Task $task): bool
+    {
+        return $user->isAdmin()
+            || ($user->isManager()
+                && $task->department_id === $user->department_id);
+    }
+
+    public function forceDelete(User $user, Task $task): bool
+    {
+        return $user->isAdmin()
+            || ($user->isManager()
+                && $task->department_id === $user->department_id);
+    }
+
     public function changeStatus(User $user, Task $task): bool
     {
         if ($user->isAdmin()) {

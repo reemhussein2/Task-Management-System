@@ -17,8 +17,26 @@
                         Dashboard
                     </x-nav-link>
 
-                    <x-nav-link :href="route('tasks.index')" :active="request()->routeIs('tasks.*')">
+                    <x-nav-link :href="route('tasks.index')" :active="request()->routeIs('tasks.index')">
                         Tasks
+                    </x-nav-link>
+
+                    <!-- Trash -->
+                    @if (Auth::user()->isAdmin() || Auth::user()->isManager())
+                        <x-nav-link :href="route('tasks.trash')" :active="request()->routeIs('tasks.trash')">
+                            Trash
+                        </x-nav-link>
+                    @endif
+
+                    <!-- Notifications -->
+                    <x-nav-link :href="route('notifications.index')" :active="request()->routeIs('notifications.*')">
+                        Notifications
+
+                        @if (Auth::user()->unreadNotifications->count() > 0)
+                            <span class="ms-1 px-2 py-0.5 text-xs font-bold rounded-full bg-red-600 text-white">
+                                {{ Auth::user()->unreadNotifications->count() }}
+                            </span>
+                        @endif
                     </x-nav-link>
 
                     @if (Auth::user()->isAdmin())
@@ -60,7 +78,8 @@
                             </p>
 
                             <p class="text-sm text-gray-600">
-                                Role: {{ ucfirst(Auth::user()->role->value) }}                            </p>
+                                Role: {{ ucfirst(Auth::user()->role->value) }}
+                            </p>
 
                             <p class="text-sm text-gray-600">
                                 Department: {{ Auth::user()->department->name ?? 'Not assigned' }}
@@ -107,6 +126,24 @@
 
             <x-responsive-nav-link :href="route('tasks.index')">
                 Tasks
+            </x-responsive-nav-link>
+
+            <!-- Trash -->
+            @if (Auth::user()->isAdmin() || Auth::user()->isManager())
+                <x-responsive-nav-link :href="route('tasks.trash')">
+                    Trash
+                </x-responsive-nav-link>
+            @endif
+
+            <!-- Notifications -->
+            <x-responsive-nav-link :href="route('notifications.index')">
+                Notifications
+
+                @if (Auth::user()->unreadNotifications->count() > 0)
+                    <span class="ms-1 px-2 py-0.5 text-xs font-bold rounded-full bg-red-600 text-white">
+                        {{ Auth::user()->unreadNotifications->count() }}
+                    </span>
+                @endif
             </x-responsive-nav-link>
 
             @if (Auth::user()->isAdmin())
